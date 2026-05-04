@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故宫文化传承 - 紫禁风华</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    :root {
+      --palace-red: #9c2b1e;
+      --palace-gold: #d4af37;
+      --palace-black: #1a1a1a;
+      --palace-gray: #f0ebe5;
+      --palace-white: #fffdf5;
+    }
+
+    body {
+      background-color: var(--palace-white);
+      color: var(--palace-black);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(156, 43, 30, 0.92);
+      z-index: 999;
+      padding: 15px 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--palace-gold);
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      color: var(--palace-white);
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--palace-gold);
+    }
+
+    .header {
+      padding: 120px 0 60px;
+      background: linear-gradient(135deg, var(--palace-red) 0%, #8b2416 100%);
+      text-align: center;
+    }
+
+    .header h1 {
+      color: var(--palace-gold);
+      font-size: 42px;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      color: white;
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 60px auto;
+    }
+
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      color: var(--palace-red);
+      margin-bottom: 30px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--palace-gold);
+    }
+
+    .content-card {
+      display: flex;
+      gap: 40px;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .content-card.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .content-img {
+      width: 400px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .content-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .content-text h3 {
+      font-size: 24px;
+      color: var(--palace-red);
+      margin-bottom: 15px;
+    }
+
+    .content-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      background: var(--palace-gray);
+      padding: 20px;
+      border-left: 4px solid var(--palace-red);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #666;
+    }
+
+    .stats-section {
+      background: linear-gradient(135deg, var(--palace-gray) 0%, #e8e2db 100%);
+      padding: 60px 0;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: bold;
+      color: var(--palace-red);
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: #666;
+    }
+
+    .gallery-section {
+      background: white;
+      padding: 60px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      height: 220px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      padding: 20px;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .footer {
+      background: var(--palace-black);
+      color: var(--palace-white);
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 20px;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-menu { 
+        gap: 12px; 
+        font-size: 14px;
+      }
+      .header {
+        padding: 130px 20px 40px;
+      }
+      .header h1 {
+        font-size: 32px;
+      }
+      .header p {
+        font-size: 16px;
+      }
+      .content-card, .content-card.reverse {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .content-img {
+        width: 100%;
+        height: 180px;
+      }
+      .content-text h3 {
+        font-size: 20px;
+      }
+      .content-text p {
+        font-size: 15px;
+      }
+      .highlight {
+        padding: 15px;
+        font-size: 14px;
+      }
+      .stats-container {
+        gap: 30px;
+      }
+      .stat-number {
+        font-size: 32px;
+      }
+      .stat-label {
+        font-size: 14px;
+      }
+      .section-title {
+        font-size: 24px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+      }
+      .gallery-item {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-landmark"></i>
+        紫禁风华
+      </div>
+      <div class="nav-menu">
+        <a href="new_file.html">首页</a>
+        <a href="new_file.html#map">故宫导览</a>
+        <a href="new_file.html#culture">文化传承</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="header">
+    <h1><i class="fa-solid fa-book-open"></i> 故宫文化传承</h1>
+    <p>六百年紫禁城，承载着中华五千年文明的精髓。从建筑艺术到文物典藏，从宫廷文化到现代传承，故宫始终是中华民族的文化瑰宝。</p>
+  </div>
+
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">600+</div>
+          <div class="stat-label">年历史传承</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">186万+</div>
+          <div class="stat-label">件文物珍藏</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">72万㎡</div>
+          <div class="stat-label">占地面积</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">9371</div>
+          <div class="stat-label">间宫殿房屋</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section">
+      <h2 class="section-title"><i class="fa-solid fa-building"></i> 建筑艺术</h2>
+      <div class="content-card">
+        <img src="https://picsum.photos/id/1048/400/280" class="content-img">
+        <div class="content-text">
+          <h3>世界现存最大木质古建筑群</h3>
+          <p>故宫是世界上现存规模最大、保存最为完整的木质结构古建筑群，被誉为"世界五大宫之首"。其建筑布局严格遵循中国古代宫廷建筑的传统礼制，体现了皇权至上的思想。</p>
+          <p>故宫的建筑设计融合了高超的建筑技艺与深厚的文化内涵，从屋顶的琉璃瓦到精美的彩绘，每一处细节都彰显着中国古代工匠的智慧与艺术造诣。</p>
+          <div class="highlight">
+            "中轴对称、前朝后寝、左祖右社"的布局理念，体现了中国古代哲学思想和等级制度。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title"><i class="fa-solid fa-gem"></i> 文物典藏</h2>
+      <div class="content-card reverse">
+        <img src="https://picsum.photos/id/1059/400/280" class="content-img">
+        <div class="content-text">
+          <h3>馆藏文物涵盖中华五千年文明</h3>
+          <p>故宫博物院馆藏文物超过186万件，涵盖青铜器、陶瓷、书画、玉器、金银器、织绣等多个门类，系统地展现了中国古代文明的发展历程。</p>
+          <p>这些文物不仅是历史的见证，更是艺术的瑰宝。其中不乏稀世珍品，如清明上河图、千里江山图、各种珐琅彩瓷器等，每一件都具有极高的历史价值和艺术价值。</p>
+          <div class="highlight">
+            故宫文物的修复与保护工作，延续着中华文明的血脉，让古老的文物重新焕发生机。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title"><i class="fa-solid fa-globe"></i> 文化传播</h2>
+      <div class="content-card">
+        <img src="https://picsum.photos/id/1031/400/280" class="content-img">
+        <div class="content-text">
+          <h3>故宫IP成为中国文化符号</h3>
+          <p>近年来，故宫通过文创产品、数字展览、综艺节目等多种形式，让传统文化走进现代生活。故宫文创产品成为文化消费的热门，让更多人感受到传统文化的魅力。</p>
+          <p>故宫不仅是一座博物馆，更是中国文化对外交流的重要窗口。通过各种国际展览和文化交流活动，故宫向世界展示了中华文化的博大精深。</p>
+          <div class="highlight">
+            "让文物活起来"是故宫的使命，通过创新传播方式，让古老的故宫在新时代焕发新的活力。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-section">
+    <div class="container">
+      <h2 class="section-title"><i class="fa-solid fa-images"></i> 故宫美景</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1015/300/220">
+          <div class="gallery-overlay">太和殿</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1018/300/220">
+          <div class="gallery-overlay">御花园</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1019/300/220">
+          <div class="gallery-overlay">角楼</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1021/300/220">
+          <div class="gallery-overlay">乾清宫</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1023/300/220">
+          <div class="gallery-overlay">珍宝馆</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/id/1025/300/220">
+          <div class="gallery-overlay">钟表馆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>紫禁风华·故宫文化IP宣传H5 &copy; 2025 传承中华优秀传统文化</p>
+  </div>
+</body>
+</html>

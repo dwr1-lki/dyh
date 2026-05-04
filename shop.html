@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故宫商城 - 紫禁风华</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    :root {
+      --palace-red: #9c2b1e;
+      --palace-gold: #d4af37;
+      --palace-black: #1a1a1a;
+      --palace-gray: #f0ebe5;
+      --palace-white: #fffdf5;
+    }
+
+    body {
+      background-color: var(--palace-gray);
+      color: var(--palace-black);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(156, 43, 30, 0.92);
+      z-index: 999;
+      padding: 15px 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--palace-gold);
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      color: var(--palace-white);
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--palace-gold);
+    }
+
+    .header {
+      padding: 100px 0 30px;
+      background: linear-gradient(135deg, var(--palace-red) 0%, #8b2416 100%);
+    }
+
+    .header-content {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header h1 {
+      color: var(--palace-gold);
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      max-width: 500px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-btn {
+      padding: 14px 30px;
+      background: var(--palace-gold);
+      border: none;
+      border-radius: 8px;
+      color: var(--palace-black);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-btn:hover {
+      background: white;
+    }
+
+    .categories {
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .categories-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .category-item:hover {
+      background: var(--palace-gray);
+    }
+
+    .category-item i {
+      font-size: 32px;
+      color: var(--palace-red);
+    }
+
+    .category-item span {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .main-content {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+      display: flex;
+      gap: 30px;
+    }
+
+    .sidebar {
+      width: 250px;
+      flex-shrink: 0;
+    }
+
+    .side-box {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .side-box h3 {
+      color: var(--palace-red);
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--palace-gray);
+    }
+
+    .side-box ul {
+      list-style: none;
+    }
+
+    .side-box li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--palace-gray);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .side-box li:last-child {
+      border-bottom: none;
+    }
+
+    .side-box li:hover {
+      color: var(--palace-red);
+      padding-left: 10px;
+    }
+
+    .filter-price input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid var(--palace-gray);
+      border-radius: 5px;
+    }
+
+    .filter-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--palace-red);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-btn:hover {
+      background: var(--palace-gold);
+      color: var(--palace-black);
+    }
+
+    .product-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      height: 40px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .product-price {
+      font-size: 20px;
+      color: var(--palace-red);
+      font-weight: bold;
+    }
+
+    .product-sales {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .add-cart {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: var(--palace-gold);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .add-cart:hover {
+      background: var(--palace-red);
+      color: white;
+    }
+
+    .footer {
+      background: var(--palace-black);
+      color: var(--palace-white);
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 20px;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-menu { 
+        gap: 12px; 
+        font-size: 14px;
+      }
+      .header {
+        padding: 130px 0 20px;
+      }
+      .header h1 {
+        font-size: 26px;
+        text-align: center;
+      }
+      .search-bar {
+        flex-direction: column;
+        padding: 0 10px;
+      }
+      .search-input {
+        max-width: 100%;
+      }
+      .search-btn {
+        width: 100%;
+      }
+      .category-item i {
+        font-size: 28px;
+      }
+      .category-item span {
+        font-size: 12px;
+      }
+      .main-content {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .side-box {
+        padding: 15px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+      .product-card {
+        border-radius: 8px;
+      }
+      .product-img {
+        height: 150px;
+      }
+      .product-title {
+        font-size: 14px;
+        height: 36px;
+      }
+      .product-price {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-landmark"></i>
+        紫禁风华
+      </div>
+      <div class="nav-menu">
+        <a href="new_file.html">首页</a>
+        <a href="new_file.html#map">故宫导览</a>
+        <a href="new_file.html#culture">文化传承</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="header">
+    <div class="header-content">
+      <h1><i class="fa-solid fa-store"></i> 故宫文创商城</h1>
+      <div class="search-bar">
+        <input type="text" class="search-input" placeholder="搜索故宫文创产品...">
+        <button class="search-btn" onclick="search()"><i class="fa-solid fa-search"></i> 搜索</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="categories">
+    <div class="categories-container">
+      <div class="category-item">
+        <i class="fa-solid fa-book"></i>
+        <span>图书典籍</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-pen-fancy"></i>
+        <span>文房四宝</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-gem"></i>
+        <span>珠宝首饰</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-home"></i>
+        <span>家居用品</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-shirt"></i>
+        <span>服饰配件</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-gift"></i>
+        <span>礼品套装</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-camera"></i>
+        <span>数码周边</span>
+      </div>
+      <div class="category-item">
+        <i class="fa-solid fa-music"></i>
+        <span>影音文创</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="sidebar">
+      <div class="side-box">
+        <h3><i class="fa-solid fa-bars"></i> 商品分类</h3>
+        <ul>
+          <li>全部商品</li>
+          <li>图书典籍</li>
+          <li>文房四宝</li>
+          <li>珠宝首饰</li>
+          <li>家居用品</li>
+          <li>服饰配件</li>
+          <li>礼品套装</li>
+        </ul>
+      </div>
+      <div class="side-box">
+        <h3><i class="fa-solid fa-filter"></i> 价格筛选</h3>
+        <div class="filter-price">
+          <input type="number" placeholder="最低价" id="min-price">
+          <input type="number" placeholder="最高价" id="max-price">
+        </div>
+        <button class="filter-btn" onclick="filterPrice()">筛选</button>
+      </div>
+      <div class="side-box">
+        <h3><i class="fa-solid fa-trophy"></i> 热销榜单</h3>
+        <ul>
+          <li>故宫日历 2025</li>
+          <li>文创笔记本套装</li>
+          <li>宫廷纹样丝巾</li>
+          <li>珐琅彩首饰盒</li>
+          <li>御花园书签套装</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1015/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">故宫日历2025 蛇年珍藏版 传统文化收藏</div>
+          <div class="product-price">¥128</div>
+          <div class="product-sales">已售 3,256</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1018/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">宫廷纹样真丝丝巾 中国风古典装饰</div>
+          <div class="product-price">¥298</div>
+          <div class="product-sales">已售 1,842</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1019/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">文房四宝套装 笔墨纸砚礼盒装</div>
+          <div class="product-price">¥368</div>
+          <div class="product-sales">已售 956</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1021/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">珐琅彩首饰盒 宫廷风格收纳盒</div>
+          <div class="product-price">¥588</div>
+          <div class="product-sales">已售 623</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1023/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">御花园金属书签套装 古典中国风</div>
+          <div class="product-price">¥68</div>
+          <div class="product-sales">已售 5,123</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1025/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">故宫文创笔记本 烫金封面精装本</div>
+          <div class="product-price">¥88</div>
+          <div class="product-sales">已售 2,876</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1028/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">宫廷元素手机壳 适用多机型</div>
+          <div class="product-price">¥58</div>
+          <div class="product-sales">已售 4,521</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://picsum.photos/id/1035/300/200" class="product-img">
+        <div class="product-info">
+          <div class="product-title">传统纹样陶瓷茶具套装</div>
+          <div class="product-price">¥458</div>
+          <div class="product-sales">已售 876</div>
+          <button class="add-cart" onclick="addToCart(this)">加入购物车</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>紫禁风华·故宫文创商城 &copy; 2025 传承中华优秀传统文化</p>
+  </div>
+
+  <script>
+    function search() {
+      const input = document.querySelector('.search-input');
+      if (input.value.trim()) {
+        alert(`搜索商品：${input.value}`);
+      } else {
+        alert('请输入搜索内容');
+      }
+    }
+
+    function filterPrice() {
+      const min = document.getElementById('min-price').value;
+      const max = document.getElementById('max-price').value;
+      alert(`筛选价格区间：¥${min || 0} - ¥${max || '不限'}`);
+    }
+
+    function addToCart(el) {
+      el.innerHTML = '<i class="fa-solid fa-check"></i> 已加入';
+      el.style.background = '#28a745';
+      setTimeout(() => {
+        el.innerHTML = '加入购物车';
+        el.style.background = 'var(--palace-gold)';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

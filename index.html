@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>紫禁风华·故宫文化IP官方宣传</title>
+  <!-- 引入图标库 -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    /* 主题色：故宫红、明黄、青灰、鎏金 */
+    :root {
+      --palace-red: #9c2b1e;
+      --palace-gold: #d4af37;
+      --palace-black: #1a1a1a;
+      --palace-gray: #f0ebe5;
+      --palace-white: #fffdf5;
+    }
+
+    body {
+      background-color: var(--palace-white);
+      color: var(--palace-black);
+      overflow-x: hidden;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(156, 43, 30, 0.92);
+      z-index: 999;
+      padding: 15px 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--palace-gold);
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      color: var(--palace-white);
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--palace-gold);
+      transform: translateY(-2px);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 16px;
+      background: var(--palace-gold);
+      color: var(--palace-black);
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--palace-white);
+      color: var(--palace-red);
+      transform: translateY(-2px);
+    }
+
+    /* 首屏banner */
+    .banner {
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      z-index: -1;
+    }
+
+    .banner-slide.active {
+      opacity: 1;
+    }
+
+    .banner-slide::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+    }
+
+    .banner h1 {
+      font-size: 52px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.5);
+      letter-spacing: 3px;
+      color: var(--palace-gold);
+    }
+
+    .banner p {
+      font-size: 20px;
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 14px 40px;
+      background: var(--palace-red);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: var(--palace-gold);
+      color: var(--palace-black);
+      transform: scale(1.05);
+    }
+
+    /* 互动地图区域 */
+    .palace-map {
+      padding: 80px 0;
+      background: var(--palace-gray);
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: var(--palace-red);
+      margin-bottom: 15px;
+    }
+
+    .section-desc {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 50px;
+      color: #555;
+    }
+
+    .map-container {
+      width: 90%;
+      max-width: 1000px;
+      height: 500px;
+      margin: 0 auto;
+      background: url("https://picsum.photos/id/1016/1000/600");
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 可点击热点 */
+    .spot {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      background: var(--palace-red);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      animation: pulse 1.8s infinite;
+      transition: 0.3s;
+    }
+
+    .spot:hover {
+      background: var(--palace-gold);
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    /* 热点位置 */
+    #wumen { top: 20%; left: 50%; }
+    #taihe { top: 35%; left: 50%; }
+    #zhonghe { top: 45%; left: 50%; }
+    #baohe { top: 55%; left: 50%; }
+    #qianqing { top: 65%; left: 50%; }
+    #huayuan { top: 78%; left: 60%; }
+    #jiao { top: 15%; left: 15%; }
+
+    /* 弹窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--palace-white);
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      animation: modalopen 0.4s;
+    }
+
+    @keyframes modalopen {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--palace-red);
+    }
+
+    .modal h2 {
+      color: var(--palace-red);
+      margin-bottom: 15px;
+    }
+
+    .modal p {
+      line-height: 1.8;
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* 文化宣传区 */
+    .culture {
+      padding: 80px 0;
+      background: white;
+      text-align: center;
+    }
+
+    .card-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      width: 280px;
+      background: var(--palace-gray);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-text {
+      padding: 20px;
+    }
+
+    .card h3 {
+      color: var(--palace-red);
+      margin-bottom: 10px;
+    }
+
+    /* 底部 */
+    footer {
+      background: var(--palace-black);
+      color: var(--palace-white);
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    /* 手机适配 */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .logo {
+        font-size: 20px;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-menu {
+        gap: 15px;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-buttons {
+        order: 2;
+        margin-left: auto;
+      }
+      .nav-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .nav-btn span {
+        display: none;
+      }
+      .banner h1 { 
+        font-size: 28px; 
+        padding: 0 20px;
+      }
+      .banner p {
+        font-size: 16px;
+        padding: 0 20px;
+      }
+      .map-container { 
+        height: 300px; 
+      }
+      .spot {
+        width: 28px;
+        height: 28px;
+      }
+      .card-box {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-landmark"></i>
+        紫禁风华
+      </div>
+      <div class="nav-menu">
+        <a href="#home">首页</a>
+        <a href="#map">故宫导览</a>
+        <a href="#culture">文化传承</a>
+      </div>
+      <div class="nav-buttons">
+        <a href="search.html" class="nav-btn" id="search-btn">
+          <i class="fa-solid fa-search"></i>
+          <span>搜索</span>
+        </a>
+        <a href="shop.html" class="nav-btn" id="shop-btn">
+          <i class="fa-solid fa-shopping-cart"></i>
+          <span>商城</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <section class="banner" id="home">
+    <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1584450150058-4b8c5a4bdd8e?w=1920&h=1080&fit=crop');"></div>
+    <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1599571234909-29ed5d1321d6?w=1920&h=1080&fit=crop');"></div>
+    <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=1920&h=1080&fit=crop');"></div>
+    <h1>紫禁城里的中国故事</h1>
+    <p>六百年风云变幻，紫禁城见证华夏文明绵延不绝。这里是世界文化遗产，是中华建筑巅峰，是东方美学圣地。</p>
+    <button class="btn" onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">开启故宫之旅</button>
+  </section>
+
+  <!-- 互动地图 -->
+  <section class="palace-map" id="map">
+    <h2 class="section-title">故宫全景互动导览</h2>
+    <p class="section-desc">点击地图上的金色标记，探索故宫每一处建筑的历史与故事，感受皇家宫殿的文化魅力。</p>
+    <div class="map-container">
+      <div class="spot" id="wumen" onclick="openModal('wumen')"></div>
+      <div class="spot" id="taihe" onclick="openModal('taihe')"></div>
+      <div class="spot" id="zhonghe" onclick="openModal('zhonghe')"></div>
+      <div class="spot" id="baohe" onclick="openModal('baohe')"></div>
+      <div class="spot" id="qianqing" onclick="openModal('qianqing')"></div>
+      <div class="spot" id="huayuan" onclick="openModal('huayuan')"></div>
+      <div class="spot" id="jiao" onclick="openModal('jiao')"></div>
+    </div>
+  </section>
+
+  <!-- 文化宣传 -->
+  <section class="culture" id="culture">
+    <h2 class="section-title">故宫文化IP传承</h2>
+    <p class="section-desc">以故宫为载体，让文物说话，让历史发声，让中华优秀传统文化走向世界。</p>
+    <div class="card-box">
+      <div class="card" onclick="location.href='culture.html'">
+        <img src="https://picsum.photos/id/1048/400/300">
+        <div class="card-text">
+          <h3>建筑艺术</h3>
+          <p>世界现存最大、最完整的木质结构古建筑群，中式营造巅峰。</p>
+        </div>
+      </div>
+      <div class="card" onclick="location.href='culture.html'">
+        <img src="https://picsum.photos/id/1059/400/300">
+        <div class="card-text">
+          <h3>文物典藏</h3>
+          <p>馆藏超186万件文物，涵盖中华五千年文明瑰宝。</p>
+        </div>
+      </div>
+      <div class="card" onclick="location.href='culture.html'">
+        <img src="https://picsum.photos/id/1031/400/300">
+        <div class="card-text">
+          <h3>文化传播</h3>
+          <p>故宫IP成为中国文化符号，向世界讲述东方故事。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 弹窗 -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <footer>
+    <p>紫禁风华·故宫文化IP宣传H5 &copy; 2025 传承中华优秀传统文化</p>
+  </footer>
+
+  <script>
+    // 弹窗数据
+    const data = {
+      wumen: { title: "午门", desc: "午门是故宫的正门，建成于明朝永乐十八年，是紫禁城等级最高的城门。民间常说的‘推出午门斩首’为误传，这里实际是举行大典、颁布诏书的地方。" },
+      taihe: { title: "太和殿", desc: "俗称金銮殿，是故宫规模最大、等级最高的建筑，明清两代皇帝即位、大婚、册立皇后等重大典礼均在此举行，殿内有象征皇权的金漆龙椅。" },
+      zhonghe: { title: "中和殿", desc: "位于太和殿与保和殿之间，是皇帝去太和殿大典前休息的地方，也用于皇帝接受官员朝拜，殿内陈设典雅，尽显皇家礼制。" },
+      baohe: { title: "保和殿", desc: "清代每年除夕、正月十五，皇帝在此赐宴外藩、王公及一二品大臣。这里也是科举考试中最高级别——殿试的举办地，选拔天下英才。" },
+      qianqing: { title: "乾清宫", desc: "明清两代皇帝的寝宫，也是皇帝日常处理政务的场所。‘正大光明’匾额闻名天下，清代秘密立储的诏书就藏在此匾之后。" },
+      huayuan: { title: "御花园", desc: "故宫的后花园，始建于明永乐年间，园内古柏参天、假山玲珑、亭台雅致，是帝后休憩游玩的地方，充满中式园林意境。" },
+      jiao: { title: "角楼", desc: "故宫城墙四角的角楼，造型精巧绝伦，三层屋檐、七十二条脊，没有一颗钉子，是中国古代建筑美学与工艺的极致代表。" }
+    };
+
+    // 打开弹窗
+    function openModal(id) {
+      const modal = document.getElementById("modal");
+      document.getElementById("modal-title").innerText = data[id].title;
+      document.getElementById("modal-desc").innerText = data[id].desc;
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+
+    // 点击空白关闭
+    window.onclick = function(e) {
+      const modal = document.getElementById("modal");
+      if (e.target === modal) closeModal();
+    }
+
+    // 封面轮播
+    const slides = document.querySelectorAll('.banner-slide');
+    let currentSlide = 0;
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, 4000);
+  </script>
+</body>
+</html>

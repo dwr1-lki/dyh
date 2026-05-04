@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故宫搜索 - 紫禁风华</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    :root {
+      --palace-red: #9c2b1e;
+      --palace-gold: #d4af37;
+      --palace-black: #1a1a1a;
+      --palace-gray: #f0ebe5;
+      --palace-white: #fffdf5;
+    }
+
+    body {
+      background-color: var(--palace-white);
+      color: var(--palace-black);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(156, 43, 30, 0.92);
+      z-index: 999;
+      padding: 15px 0;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--palace-gold);
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      color: var(--palace-white);
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--palace-gold);
+    }
+
+    .search-container {
+      padding: 150px 0 80px;
+      text-align: center;
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 18px 60px 18px 24px;
+      font-size: 18px;
+      border: 2px solid var(--palace-red);
+      border-radius: 40px;
+      background: white;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(156, 43, 30, 0.2);
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: var(--palace-red);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-btn:hover {
+      background: var(--palace-gold);
+      color: var(--palace-black);
+    }
+
+    .hot-search {
+      margin-top: 20px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hot-search h4 {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hot-tag {
+      padding: 6px 16px;
+      background: var(--palace-gray);
+      border-radius: 20px;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hot-tag:hover {
+      background: var(--palace-red);
+      color: white;
+    }
+
+    .faq-section {
+      padding: 60px 0;
+      background: var(--palace-gray);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: var(--palace-red);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .faq-header {
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--palace-white);
+      transition: 0.3s;
+    }
+
+    .faq-header:hover {
+      background: var(--palace-gray);
+    }
+
+    .faq-header h3 {
+      font-size: 16px;
+      color: var(--palace-black);
+      font-weight: 500;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--palace-red);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-content {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s, padding 0.3s;
+    }
+
+    .faq-item.active .faq-content {
+      padding: 0 25px 20px;
+      max-height: 200px;
+    }
+
+    .faq-content p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #666;
+    }
+
+    footer {
+      background: var(--palace-black);
+      color: var(--palace-white);
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 20px;
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-menu { 
+        gap: 12px; 
+        font-size: 14px;
+      }
+      .search-box { 
+        width: 95%; 
+      }
+      .search-input {
+        padding: 14px 55px 14px 20px;
+        font-size: 16px;
+      }
+      .search-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+      }
+      .search-container {
+        padding: 130px 0 60px;
+      }
+      .search-container h1 {
+        font-size: 28px;
+      }
+      .hot-search {
+        padding: 0 10px;
+      }
+      .section-title {
+        font-size: 24px;
+      }
+      .faq-header {
+        padding: 15px 20px;
+      }
+      .faq-header h3 {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-landmark"></i>
+        紫禁风华
+      </div>
+      <div class="nav-menu">
+        <a href="new_file.html">首页</a>
+        <a href="new_file.html#map">故宫导览</a>
+        <a href="new_file.html#culture">文化传承</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="search-container">
+    <h1 style="color: var(--palace-red); margin-bottom: 30px; font-size: 36px;">故宫搜索</h1>
+    <div class="search-box">
+      <input type="text" class="search-input" placeholder="搜索故宫景点、文物、历史...">
+      <button class="search-btn" onclick="search()"><i class="fa-solid fa-search"></i></button>
+    </div>
+    <div class="hot-search">
+      <h4>热门搜索：</h4>
+      <div class="hot-tags">
+        <span class="hot-tag" onclick="fillSearch('太和殿')">太和殿</span>
+        <span class="hot-tag" onclick="fillSearch('文物')">文物</span>
+        <span class="hot-tag" onclick="fillSearch('御花园')">御花园</span>
+        <span class="hot-tag" onclick="fillSearch('珍宝馆')">珍宝馆</span>
+        <span class="hot-tag" onclick="fillSearch('故宫历史')">故宫历史</span>
+        <span class="hot-tag" onclick="fillSearch('建筑艺术')">建筑艺术</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <div class="container">
+      <h2 class="section-title">常见问题</h2>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h3>故宫开放时间是什么时候？</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>故宫博物院全年开放，开馆时间为08:30-17:00（16:10停止入馆）。每年4月1日至10月31日为旺季，11月1日至次年3月31日为淡季。具体开放时间请以官方公告为准。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h3>如何购买故宫门票？</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>故宫门票需提前在官方网站或官方微信公众号预约购买，不支持现场购票。门票分为旺季门票（60元）和淡季门票（40元），珍宝馆和钟表馆需另行购票（各10元）。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h3>故宫有哪些必看景点？</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>故宫必看景点包括：太和殿、中和殿、保和殿、乾清宫、交泰殿、坤宁宫、御花园、珍宝馆、钟表馆等。建议游览时间为3-4小时，可以根据个人兴趣安排参观路线。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h3>参观故宫需要注意什么？</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>参观故宫时请注意：禁止吸烟、禁止携带易燃易爆物品、禁止触摸文物；建议穿着舒适的鞋子，因为故宫面积较大；可以租用讲解器或参加官方讲解团；拍照时请勿使用闪光灯。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <h3>故宫文创产品在哪里购买？</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-content">
+          <p>故宫文创产品可以在故宫内的文创商店购买，也可以通过故宫官方商城在线购买。文创产品包括文具、饰品、家居用品、书籍等多种类型，是纪念故宫之旅的绝佳选择。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>紫禁风华·故宫文化IP宣传H5 &copy; 2025 传承中华优秀传统文化</p>
+  </footer>
+
+  <script>
+    function search() {
+      const input = document.querySelector('.search-input');
+      if (input.value.trim()) {
+        alert(`搜索：${input.value}`);
+      } else {
+        alert('请输入搜索内容');
+      }
+    }
+
+    function fillSearch(text) {
+      document.querySelector('.search-input').value = text;
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle('active');
+    }
+
+    document.querySelector('.search-input').addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        search();
+      }
+    });
+  </script>
+</body>
+</html>
